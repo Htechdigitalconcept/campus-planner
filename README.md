@@ -17,7 +17,7 @@ npm run dev
 npm run build
 ```
 
-Deploy as a Vite project on Vercel; `vercel.json` configures `npm ci`, `npm run build`, and output directory `dist`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel's environment variables (see `.env.example`). In Supabase, run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor, enable email/password sign-up, configure the site's URL and allowed redirect URL to your deployment domain, and set email confirmation according to your rollout needs. Only the public anon/publishable key belongs in the frontend; never expose a service-role key. A GitHub Actions workflow in `.github/workflows/ci.yml` verifies the production build on pushes and pull requests to `main`.
+Deploy as a Vite project on Vercel; `vercel.json` configures `npm ci`, `npm run build`, and output directory `dist`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel's environment variables (see `.env.example`). In Supabase, run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor, enable email/password sign-up, and configure the site's URL and allowed redirect URL to your deployment domain. To enable Google login, turn on the Google provider under Supabase Auth providers and add the OAuth client ID/secret from Google Cloud; use the Supabase callback URL shown in that provider's setup as the authorized redirect URI in Google Cloud. Add your app domain to Supabase's allowed redirect URLs, and set email confirmation according to your rollout needs. Only the public anon/publishable key belongs in the frontend; never expose a service-role key. A GitHub Actions workflow in `.github/workflows/ci.yml` verifies the production build on pushes and pull requests to `main`.
 
 ## Included
 

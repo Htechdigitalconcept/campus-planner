@@ -385,3 +385,9 @@
  .landing-final>p{font-size:12px}
  .landing-footer>span,.landing-footer .landing-credit,.landing-footer .landing-community,.landing-footer>button{font-size:10px}
 }
+.google-auth-button{width:100%;height:43px;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid #dfe4ec;background:#fff;border-radius:8px;color:#34445a;font-size:12px;font-weight:600;transition:background .16s,border-color .16s,box-shadow .16s}
+.google-auth-button:hover{background:#f9fafc;border-color:#cbd4e2;box-shadow:0 2px 7px #1c304b0b}
+.google-auth-button:disabled{opacity:.65;cursor:wait}
+.google-auth-button svg{width:18px;height:18px;flex:none}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#99a4b2;font-size:10px;margin:1px 0}
+.auth-divider:before,.auth-divider:after{content:'';height:1px;background:#edf0f4;flex:1}
