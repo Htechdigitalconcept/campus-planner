@@ -566,3 +566,62 @@
 .share-action.share-native svg,.share-action.share-copy-link svg{fill:none}
 .share-action.share-copy-link{cursor:pointer}
 @media(max-width:700px){.landing-final .share-bar{margin-top:23px;padding:13px 12px;flex-direction:column;text-align:center;gap:12px}.share-copy b{font-size:11px}.share-copy span{font-size:9px}.share-actions{gap:9px}.share-action{width:38px;height:38px}}
+
+/* Mobile hero polish: keep the sticky bar opaque and fit the dashboard preview to the screen. */
+.landing-nav{background:#fcfcfa;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 3px 12px #1d35500c}
+@media(max-width:700px){
+ .landing-nav{background:#fcfcfa;box-shadow:0 3px 12px #1d35500c}
+ .landing-hero{padding-top:35px;padding-bottom:34px;gap:8px;overflow:hidden}
+ .landing-hero-copy{width:100%}
+ .landing-visual{width:100%;height:auto;min-height:0;margin:7px auto 0;transform:none;display:flex;justify-content:center;align-items:center;overflow:visible}
+ .dash-preview{width:100%;max-width:490px;min-height:0;grid-template-columns:78px minmax(0,1fr);transform:none;animation:none;perspective:none}
+ .preview-sidebar{padding:12px 7px}
+ .preview-logo{font-size:9px;gap:4px;margin-bottom:15px}
+ .preview-nav{height:26px;padding:0 5px;gap:5px;font-size:6px}
+ .preview-nav i{width:8px;height:8px}
+ .preview-avatar{left:7px;bottom:10px;gap:4px}
+ .preview-avatar>div{display:none}
+ .preview-main{padding:12px 10px 10px}
+ .preview-top{font-size:9px;margin-bottom:9px}
+ .preview-date{font-size:5px}
+ .preview-banner{height:78px;padding:10px 11px}
+ .preview-banner b{font-size:12px}
+ .preview-banner small{font-size:5px}
+ .preview-banner span{font-size:6px}
+ .preview-banner:after{width:120px;height:120px;right:10px;top:-20px}
+ .banner-sparkle{font-size:34px;margin-right:3px}
+ .preview-metrics{gap:6px;margin:7px 0}
+ .preview-metrics>div{padding:7px}
+ .preview-metrics small{font-size:5px}
+ .preview-metrics b{font-size:14px}
+ .preview-metrics span{font-size:6px}
+ .preview-bottom{gap:6px}
+ .preview-chart,.preview-goal{min-height:83px;padding:7px}
+ .preview-card-title{font-size:6px}
+ .chart-bars{left:13px;right:10px;bottom:20px;height:38px;gap:5px}
+ .chart-bars span{width:10px}
+ .chart-labels{left:12px;right:10px;bottom:6px;font-size:4px}
+ .goal-ring{width:37px;height:37px}
+ .goal-ring span{font-size:8px}
+ .preview-goal>b{font-size:6px}
+ .preview-goal>small{font-size:5px}
+ .visual-halo{width:calc(100% - 16px);height:auto;aspect-ratio:1;max-width:370px}
+ .halo-two{width:calc(100% - 52px)}
+ .floating-note{left:2px;bottom:-13px;transform:scale(.82);transform-origin:left bottom}
+ .floating-badge{right:0;top:-6px;transform:scale(.9);transform-origin:right top}
+ .visual-confetti{font-size:18px}
+ .confetti-a{right:6px;top:9px}.confetti-b{left:4px;bottom:7px}
+}
+@media(max-width:390px){
+ .landing-nav{height:60px;padding:0 12px}
+ .landing-nav-actions{gap:2px}
+ .landing-hero{padding:28px 17px 27px}
+ .landing-hero h1{font-size:42px}
+ .landing-visual{margin-top:4px}
+ .dash-preview{grid-template-columns:68px minmax(0,1fr)}
+ .preview-main{padding:10px 8px 8px}
+ .preview-top{font-size:8px}
+ .preview-banner{height:72px}
+ .floating-note{transform:scale(.75)}
+ .floating-badge{font-size:7px}
+}
