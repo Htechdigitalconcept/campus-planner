@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Campus — CGPA & Study Planner",
+  "short_name": "Campus",
+  "description": "Your private CGPA, study timetable and exam planner.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f8fb",
+  "theme_color": "#102545",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "/icons/campus-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/campus-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/campus-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
