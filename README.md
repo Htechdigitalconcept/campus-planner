@@ -27,6 +27,7 @@ Deploy as a Vite project on Vercel; `vercel.json` configures `npm ci`, `npm run 
 - Semester performance and cumulative CGPA trend charts.
 - Weekly/daily study timetable with availability settings, course difficulty, class blocks, schedule generation, manual edits, and print layout.
 - Exam countdowns, topic completion, priority-based revision plans for individual or all exams.
+- Optional on-device notifications for weekly study sessions and exam reminders in the native Android/iOS app. Reminder schedules are local to each device and require notification permission.
 - Motivation lounge: weekly study bingo, self-authored flashcard quiz, weighted course picker, energy-aware task suggestions, and persistent personal milestones.
 - CSV export, downloadable academic summary, JSON backup import/export, and confirmed local-data clearing.
 
@@ -38,7 +39,7 @@ The app starts empty; no sample academic records are inserted. Export a JSON bac
 
 ## Installable web app (PWA)
 
-The build includes a web manifest, app icons, and an offline service worker. Deploy over HTTPS, then use the browser's **Install app** or **Add to Home Screen** action. On iPhone/iPad, open the site in Safari, tap **Share**, then **Add to Home Screen**. The install control also shows in the app header and Settings. On the first online visit, the service worker caches the app shell for later offline launch.
+The build includes a web manifest, app icons, and an offline service worker. Deploy over HTTPS, then use the browser's **Install app** or **Add to Home Screen** action. On iPhone/iPad, open the site in Safari, tap **Share**, then **Add to Home Screen**. The install control also shows in the app header and Settings. On the first online visit, the service worker caches the app shell for later offline launch. Browser/PWA installs do not provide reliable background alarms; use the native Android or iOS app for scheduled reminders.
 
 ## Native Android / iOS shells
 
