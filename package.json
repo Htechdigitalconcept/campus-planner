@@ -2,6 +2,7 @@
   "name": "campus-cgpa-study-planner",
   "private": true,
   "version": "1.0.0",
+  "homepage": "https://campuscgp.vercel.app/",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -19,6 +20,7 @@
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "@capacitor/ios": "^7.4.3",
+    "@supabase/supabase-js": "^2.120.1",
     "@vitejs/plugin-react": "latest",
     "lucide-react": "^0.468.0",
     "react": "latest",

@@ -1,6 +1,8 @@
 # Campus — CGPA & Study Planner
 
-A client-side academic productivity app for Nigerian university students. First-run onboarding captures an optional name, institution, programme, year and grading scale; the workspace greeting and profile settings use those details. All academic records remain in browser `localStorage`; there is no backend, account, analytics, or paid service. The web build is installable as a PWA, and Capacitor Android/iOS project shells are included.
+An academic productivity app for Nigerian university students. **Live app:** [campuscgp.vercel.app](https://campuscgp.vercel.app/).
+
+Students create an email/password account to access a personal dashboard across devices. Supabase Auth handles identity; each student's academic data is stored in a row protected by row-level security. First-run onboarding captures an optional name, institution, programme, year and grading scale. The web build is installable as a PWA, and Capacitor Android/iOS project shells are included.
 
 ## Run locally
 
@@ -15,7 +17,7 @@ npm run dev
 npm run build
 ```
 
-Deploy as a Vite project on Vercel; `vercel.json` configures `npm ci`, `npm run build`, and output directory `dist`. No environment variables or backend services are required. A GitHub Actions workflow in `.github/workflows/ci.yml` verifies the production build on pushes and pull requests to `main`.
+Deploy as a Vite project on Vercel; `vercel.json` configures `npm ci`, `npm run build`, and output directory `dist`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel's environment variables (see `.env.example`). In Supabase, run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor, enable email/password sign-up, configure the site's URL and allowed redirect URL to your deployment domain, and set email confirmation according to your rollout needs. Only the public anon/publishable key belongs in the frontend; never expose a service-role key. A GitHub Actions workflow in `.github/workflows/ci.yml` verifies the production build on pushes and pull requests to `main`.
 
 ## Included
 
@@ -32,7 +34,7 @@ Deploy as a Vite project on Vercel; `vercel.json` configures `npm ci`, `npm run 
 
 GPA and CGPA are weighted by credit units: total quality points divided by total counted credit units. Missing grades and zero-credit courses are excluded. Repeated attempts use the configured latest, best, or all-attempt policy. Classification thresholds and grade points are editable because institutional policies vary. Target projections assume remaining credit units contribute equally and are estimates, not guaranteed outcomes.
 
-The app starts empty; no sample academic records are inserted. Clearing browser storage can remove locally saved information, so export a JSON backup before switching devices or clearing data.
+The app starts empty; no sample academic records are inserted. Export a JSON backup before deleting your account data. Clearing records from Settings syncs the deletion across devices.
 
 ## Installable web app (PWA)
 
