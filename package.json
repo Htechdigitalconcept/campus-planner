@@ -20,6 +20,7 @@
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "@capacitor/ios": "^7.4.3",
+    "@capacitor/local-notifications": "^7.0.7",
     "@supabase/supabase-js": "^2.120.1",
     "@vitejs/plugin-react": "latest",
     "lucide-react": "^0.468.0",

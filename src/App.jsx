@@ -6,8 +6,9 @@ import Onboarding from './Onboarding.jsx';
 import AuthScreen from './AuthScreen.jsx';
 import LandingPage from './LandingPage.jsx';
 import {supabase,supabaseConfigured} from './supabase.js';
+import {clearMobileReminders,syncMobileReminders} from './reminders.js';
 const KEY='campus-planner-v1', days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const initial={gradingScale:'5.0',gradePoints:{A:5,B:4,C:3,D:2,E:1,F:0},classifications:[{name:'First Class',min:4.5},{name:'Second Class Upper',min:3.5},{name:'Second Class Lower',min:2.4},{name:'Third Class',min:1.5}],repeatPolicy:'latest',target:4.5,semesters:[],exams:[],sessions:[],availability:{days:days.slice(0,6),start:'09:00',end:'18:00',dailyLimit:4,sessionLength:60,breakLength:15},profile:{name:'',institution:'',program:'',year:''},profileSetup:false,flashcards:[],bingo:null,energyCheckin:null,achievements:{}};
+const initial={gradingScale:'5.0',gradePoints:{A:5,B:4,C:3,D:2,E:1,F:0},classifications:[{name:'First Class',min:4.5},{name:'Second Class Upper',min:3.5},{name:'Second Class Lower',min:2.4},{name:'Third Class',min:1.5}],repeatPolicy:'latest',target:4.5,semesters:[],exams:[],sessions:[],availability:{days:days.slice(0,6),start:'09:00',end:'18:00',dailyLimit:4,sessionLength:60,breakLength:15},profile:{name:'',institution:'',program:'',year:''},profileSetup:false,flashcards:[],bingo:null,energyCheckin:null,achievements:{},reminders:{enabled:false,studyEnabled:true,examEnabled:true,studyLeadMinutes:10,examLeadMinutes:60}};
 const uid=()=>Math.random().toString(36).slice(2,10), blankCourse=()=>({id:uid(),code:'',title:'',credits:3,grade:'',difficulty:3}), blankSem=(n)=>({id:uid(),name:`Semester ${n}`,session:'2025/2026',courses:[blankCourse()]});
 const fmt=(x,d=2)=>Number.isFinite(Number(x))?Number(x).toFixed(d):'0.00';
 const dateAt=(x)=>new Date(x+'T12:00:00');
@@ -22,7 +23,7 @@ export default function App(){
   const hydrate=async(session)=>{
    if(!alive)return;
    const nextUser=session?.user||null;setUser(nextUser);setCloudError('');
-   if(!nextUser){setCloudReady(false);setAuthReady(true);return}
+   if(!nextUser){setCloudReady(false);setAuthReady(true);clearMobileReminders().catch(()=>{});return}
    setCloudReady(false);
    const {data:row,error}=await supabase.from('student_workspaces').select('data').eq('user_id',nextUser.id).maybeSingle();
    if(!alive)return;
@@ -39,6 +40,7 @@ export default function App(){
   return()=>{alive=false;subscription.unsubscribe()};
  },[]);
  useEffect(()=>{if(!user||!cloudReady||cloudError)return;localStorage.setItem(`${KEY}:${user.id}`,JSON.stringify(data));const timer=setTimeout(async()=>{const {error}=await supabase.from('student_workspaces').upsert({user_id:user.id,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)setCloudError(error.message)},700);return()=>clearTimeout(timer)},[data,user,cloudReady,cloudError]);
+ useEffect(()=>{if(!user||!cloudReady)return;const timer=setTimeout(()=>syncMobileReminders(data).catch(error=>console.warn('Could not sync device reminders',error)),850);return()=>clearTimeout(timer)},[user,cloudReady,data.sessions,data.exams,data.reminders]);
  useEffect(()=>{const capture=e=>{e.preventDefault();setInstallPrompt(e)};window.addEventListener('beforeinstallprompt',capture);if(import.meta.env.PROD&&!Capacitor.isNativePlatform()&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});return()=>window.removeEventListener('beforeinstallprompt',capture)},[]);useEffect(()=>{if(toast){let t=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(t)}},[toast]);
  const update=(patch)=>setData(d=>({...d,...(typeof patch==='function'?patch(d):patch)})),notify=setToast;
  const all=data.semesters.flatMap(s=>s.courses.map(c=>({...c,sem:s.name,session:s.session}))).sort((a,b)=>String(a.session).localeCompare(String(b.session))||((Number((a.sem||'').match(/\d+/)?.[0])||0)-(Number((b.sem||'').match(/\d+/)?.[0])||0))),points=data.gradePoints;

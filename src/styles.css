@@ -492,3 +492,20 @@
  .onboard-grades .onboard-scales button{min-height:48px}
 }
 @media(prefers-reduced-motion:reduce){.onboard-step-content,.onboarding-interactive .onboard-copy,.onboard-mini-preview{animation:none!important}}
+
+.reminder-setting{margin-bottom:14px}
+.reminder-enable-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:17px 0 4px;padding:14px;background:#f8fafc;border:1px solid #edf0f5;border-radius:9px}
+.reminder-enable-row>div{display:grid;gap:4px}.reminder-enable-row b{font-size:11px;color:#40536c}.reminder-enable-row small{font-size:9px;color:#8491a3;line-height:1.4}
+.reminder-enable{height:37px;min-height:37px;flex:none}
+.reminder-toggle{width:43px;height:25px;padding:3px;border:0;border-radius:20px;background:#c9d1de;display:flex;align-items:center;flex:none;transition:background .2s}
+.reminder-toggle.enabled{background:#4eaf7b;justify-content:flex-end}
+.reminder-toggle span{width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 4px #13274430}
+.reminder-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px 2px 2px}
+.reminder-check{min-height:41px;border:1px solid #e8edf3;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;color:#4c617b}
+.reminder-check input{accent-color:#4264e8;width:15px;height:15px;margin:0}.reminder-check span{display:flex;align-items:center;gap:6px}.reminder-check svg{color:#5c78de}.reminder-check b{font-size:10px}
+.reminder-select{display:grid;gap:6px;color:#687992;font-size:9px;font-weight:600;grid-column:span 1}
+.reminder-select select{height:36px;border:1px solid #e3e8ef;border-radius:7px;background:#fff;padding:0 9px;color:#475d78;font-size:10px}
+.reminder-caption,.reminder-platform-note{grid-column:1/-1;display:flex;align-items:flex-start;gap:7px;color:#8090a4;font-size:9px;line-height:1.5;padding:8px 10px;background:#f5f8fb;border-radius:7px}
+.reminder-caption svg,.reminder-platform-note svg{color:#56a27b;flex:none;margin-top:1px}.reminder-platform-note{margin-top:14px}.reminder-platform-note svg{color:#5975dc}
+.reminder-permission-note{margin-top:12px;padding:10px 12px;border:1px solid #f2dfc4;background:#fff9ed;border-radius:8px;color:#856638;font-size:10px;line-height:1.5}
+@media(max-width:560px){.reminder-enable-row{padding:11px;gap:8px}.reminder-enable-row small{font-size:8px}.reminder-enable{height:34px;min-height:34px;padding:0 9px;font-size:9px}.reminder-options{gap:7px}.reminder-check{padding:7px}.reminder-select select{min-height:38px;font-size:16px}.reminder-caption,.reminder-platform-note{font-size:9px}}
