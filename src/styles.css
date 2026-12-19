@@ -555,3 +555,14 @@
  .onboard-fields-row>label{margin:4px 0}
  .onboard-encouragement{margin-top:11px;font-size:9px}
 }
+
+/* Social sharing controls on the public landing page */
+.landing-final .share-bar{position:relative;z-index:1;max-width:630px;margin:27px auto 0;padding:14px 16px;border:1px solid #ffffff25;border-radius:12px;background:#ffffff0c;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left}
+.share-copy{display:grid;gap:4px}.share-copy b{font-size:11px;color:#fff}.share-copy span{font-size:9px;color:#c4d1df}
+.share-actions{display:flex;align-items:center;gap:8px;flex:none}
+.share-action{width:36px;height:36px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;display:grid;place-items:center;text-decoration:none;padding:8px;transition:background .16s,border-color .16s,transform .16s}
+.share-action svg{width:18px;height:18px}.share-action:hover{transform:translateY(-2px);background:#ffffff28;border-color:#ffffff7a}
+.share-action svg{fill:currentColor}
+.share-action.share-native svg,.share-action.share-copy-link svg{fill:none}
+.share-action.share-copy-link{cursor:pointer}
+@media(max-width:700px){.landing-final .share-bar{margin-top:23px;padding:13px 12px;flex-direction:column;text-align:center;gap:12px}.share-copy b{font-size:11px}.share-copy span{font-size:9px}.share-actions{gap:9px}.share-action{width:38px;height:38px}}
