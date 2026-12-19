@@ -509,3 +509,25 @@
 .reminder-caption svg,.reminder-platform-note svg{color:#56a27b;flex:none;margin-top:1px}.reminder-platform-note{margin-top:14px}.reminder-platform-note svg{color:#5975dc}
 .reminder-permission-note{margin-top:12px;padding:10px 12px;border:1px solid #f2dfc4;background:#fff9ed;border-radius:8px;color:#856638;font-size:10px;line-height:1.5}
 @media(max-width:560px){.reminder-enable-row{padding:11px;gap:8px}.reminder-enable-row small{font-size:8px}.reminder-enable{height:34px;min-height:34px;padding:0 9px;font-size:9px}.reminder-options{gap:7px}.reminder-check{padding:7px}.reminder-select select{min-height:38px;font-size:16px}.reminder-caption,.reminder-platform-note{font-size:9px}}
+
+/* Make course rows editable directly from Academic Records. */
+.recordcourse{grid-template-columns:100px minmax(120px,1fr) 60px 50px 28px 28px}
+.recordcourse>b:nth-of-type(2){color:#526bbb}
+.recordcourse .record-edit,.recordcourse .record-save,.recordcourse .record-cancel{width:30px;height:32px;border:0;border-radius:6px;background:transparent;color:#6478b7;display:grid;place-items:center}
+.recordcourse .record-edit:hover{background:#edf2ff;color:#315eea}
+.recordcourse .recordcourse-actions{display:flex;gap:2px}
+.recordcourse .record-save{background:#eaf6ef;color:#3f9266}
+.recordcourse .record-save:hover{background:#dff1e6}
+.recordcourse .record-cancel{background:#f3f5f8;color:#75839a}
+.recordcourse-editing{grid-template-columns:110px minmax(140px,1fr) 76px 90px auto 28px;padding:10px 3px}
+.recordcourse-editing input,.recordcourse-editing select{width:100%;min-width:0;height:36px;border:1px solid #dfe5ee;border-radius:6px;padding:0 8px;background:#fff;color:#40546e;font-size:11px}
+.recordcourse-editing input:focus,.recordcourse-editing select:focus{outline:3px solid #e8edff;border-color:#93a8eb}
+@media(max-width:700px){
+ .recordcourse{grid-template-columns:60px minmax(0,1fr) 40px 38px 28px 28px;gap:3px}
+ .recordcourse .record-edit,.recordcourse .record-save,.recordcourse .record-cancel{width:30px;height:35px}
+ .recordcourse-editing{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:11px 3px}
+ .recordcourse-editing input,.recordcourse-editing select{height:42px;font-size:16px;grid-column:auto}
+ .recordcourse-editing .recordcourse-actions{grid-column:1;grid-row:3}
+ .recordcourse-editing>.del{grid-column:2;grid-row:3;justify-self:end;width:36px;height:36px}
+}
+@media(max-width:380px){.recordcourse{grid-template-columns:54px minmax(0,1fr) 36px 32px 25px 25px;gap:2px}.recordcourse .record-edit,.recordcourse .record-save,.recordcourse .record-cancel{width:27px}.recordcourse-editing input,.recordcourse-editing select{font-size:16px}}
