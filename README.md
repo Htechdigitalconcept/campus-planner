@@ -2,7 +2,7 @@
 
 An academic productivity app for Nigerian university students. **Live app:** [campuscgp.vercel.app](https://campuscgp.vercel.app/).
 
-Students create an email/password account to access a personal dashboard across devices. Supabase Auth handles identity; each student's academic data is stored in a row protected by row-level security. First-run onboarding captures an optional name, institution, programme, year and grading scale. The web build is installable as a PWA, and Capacitor Android/iOS project shells are included.
+Students create an email/password account to access a personal dashboard across devices. Supabase Auth handles identity; sessions persist across visits and users are asked to sign in again only after 7 days of inactivity on that device. Each student's academic data is stored in a row protected by row-level security. First-run onboarding captures an optional name, institution, programme, year and grading scale. The web build is installable as a PWA, and Capacitor Android/iOS project shells are included.
 
 ## Run locally
 
