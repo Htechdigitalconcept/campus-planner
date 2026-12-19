@@ -7,7 +7,7 @@ import AuthScreen from './AuthScreen.jsx';
 import LandingPage from './LandingPage.jsx';
 import {supabase,supabaseConfigured} from './supabase.js';
 import {clearMobileReminders,syncMobileReminders} from './reminders.js';
-const KEY='campus-planner-v1', days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const KEY='campus-planner-v1', SESSION_ACTIVITY_PREFIX='campus-session-last-active:', SESSION_IDLE_LIMIT=7*24*60*60*1000, days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const initial={gradingScale:'5.0',gradePoints:{A:5,B:4,C:3,D:2,E:1,F:0},classifications:[{name:'First Class',min:4.5},{name:'Second Class Upper',min:3.5},{name:'Second Class Lower',min:2.4},{name:'Third Class',min:1.5}],repeatPolicy:'latest',target:4.5,semesters:[],exams:[],sessions:[],availability:{days:days.slice(0,6),start:'09:00',end:'18:00',dailyLimit:4,sessionLength:60,breakLength:15},profile:{name:'',institution:'',program:'',year:''},profileSetup:false,flashcards:[],bingo:null,energyCheckin:null,achievements:{},reminders:{enabled:false,studyEnabled:true,examEnabled:true,studyLeadMinutes:10,examLeadMinutes:60}};
 const uid=()=>Math.random().toString(36).slice(2,10), blankCourse=()=>({id:uid(),code:'',title:'',credits:3,grade:'',difficulty:3}), blankSem=(n)=>({id:uid(),name:`Semester ${n}`,session:'2025/2026',courses:[blankCourse()]});
 const fmt=(x,d=2)=>Number.isFinite(Number(x))?Number(x).toFixed(d):'0.00';
@@ -20,11 +20,18 @@ export default function App(){
  useEffect(()=>{
   if(!supabaseConfigured){setAuthReady(true);return}
   let alive=true;
-  const hydrate=async(session)=>{
+  const hydrate=async(session,explicitSignIn=false)=>{
    if(!alive)return;
-   const nextUser=session?.user||null;setUser(nextUser);setCloudError('');
-   if(!nextUser){setCloudReady(false);setAuthReady(true);clearMobileReminders().catch(()=>{});return}
-   setCloudReady(false);
+   const nextUser=session?.user||null;setCloudError('');
+   if(!nextUser){setUser(null);setCloudReady(false);setAuthReady(true);clearMobileReminders().catch(()=>{});return}
+   const activityKey=`${SESSION_ACTIVITY_PREFIX}${nextUser.id}`;
+   let lastActive=0;
+   try{lastActive=Number(localStorage.getItem(activityKey)||0)}catch{}
+   if(!explicitSignIn&&lastActive>0&&Date.now()-lastActive>=SESSION_IDLE_LIMIT){
+    setUser(null);setCloudReady(false);setAuthReady(true);await supabase.auth.signOut();return;
+   }
+   if(explicitSignIn||!lastActive){try{localStorage.setItem(activityKey,String(Date.now()))}catch{}}
+   setUser(nextUser);setCloudReady(false);
    const {data:row,error}=await supabase.from('student_workspaces').select('data').eq('user_id',nextUser.id).maybeSingle();
    if(!alive)return;
    if(error){setCloudError(error.message);setCloudReady(false);setAuthReady(true);return}
@@ -35,10 +42,29 @@ export default function App(){
   };
   supabase.auth.getSession().then(({data:sessionData})=>hydrate(sessionData.session));
   const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{
-   if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='TOKEN_REFRESHED')setTimeout(()=>hydrate(session),0);
+   if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='TOKEN_REFRESHED')setTimeout(()=>hydrate(session,event==='SIGNED_IN'),0);
   });
   return()=>{alive=false;subscription.unsubscribe()};
  },[]);
+ useEffect(()=>{
+  if(!user)return;
+  const key=`${SESSION_ACTIVITY_PREFIX}${user.id}`;
+  let lastWrite=0;
+  const signOutIfExpired=()=>{
+   let last=0;try{last=Number(localStorage.getItem(key)||0)}catch{}
+   if(last&&Date.now()-last>=SESSION_IDLE_LIMIT){supabase.auth.signOut();return true}
+   return false;
+  };
+  const markActive=()=>{
+   if(signOutIfExpired())return;
+   const now=Date.now();if(now-lastWrite<30000)return;
+   lastWrite=now;try{localStorage.setItem(key,String(now))}catch{}
+  };
+  const onVisible=()=>{if(document.visibilityState==='visible')markActive()};
+  const timer=window.setInterval(()=>{if(document.visibilityState==='visible')signOutIfExpired()},60000);
+  window.addEventListener('pointerdown',markActive,{passive:true});window.addEventListener('keydown',markActive);window.addEventListener('touchstart',markActive,{passive:true});window.addEventListener('scroll',markActive,{passive:true});document.addEventListener('visibilitychange',onVisible);
+  return()=>{window.clearInterval(timer);window.removeEventListener('pointerdown',markActive);window.removeEventListener('keydown',markActive);window.removeEventListener('touchstart',markActive);window.removeEventListener('scroll',markActive);document.removeEventListener('visibilitychange',onVisible)};
+ },[user]);
  useEffect(()=>{if(!user||!cloudReady||cloudError)return;localStorage.setItem(`${KEY}:${user.id}`,JSON.stringify(data));const timer=setTimeout(async()=>{const {error}=await supabase.from('student_workspaces').upsert({user_id:user.id,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)setCloudError(error.message)},700);return()=>clearTimeout(timer)},[data,user,cloudReady,cloudError]);
  useEffect(()=>{if(!user||!cloudReady)return;const timer=setTimeout(()=>syncMobileReminders(data).catch(error=>console.warn('Could not sync device reminders',error)),850);return()=>clearTimeout(timer)},[user,cloudReady,data.sessions,data.exams,data.reminders]);
  useEffect(()=>{const capture=e=>{e.preventDefault();setInstallPrompt(e)};window.addEventListener('beforeinstallprompt',capture);if(import.meta.env.PROD&&!Capacitor.isNativePlatform()&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});return()=>window.removeEventListener('beforeinstallprompt',capture)},[]);useEffect(()=>{if(toast){let t=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(t)}},[toast]);
