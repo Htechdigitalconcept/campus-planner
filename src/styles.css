@@ -531,3 +531,27 @@
  .recordcourse-editing>.del{grid-column:2;grid-row:3;justify-self:end;width:36px;height:36px}
 }
 @media(max-width:380px){.recordcourse{grid-template-columns:54px minmax(0,1fr) 36px 32px 25px 25px;gap:2px}.recordcourse .record-edit,.recordcourse .record-save,.recordcourse .record-cancel{width:27px}.recordcourse-editing input,.recordcourse-editing select{font-size:16px}}
+
+/* Fix nested onboarding fields: labels now live inside the animated step panel. */
+.onboard-step-content>label{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:14px 0;color:#475c77;font-size:11px;font-weight:700}
+.onboard-step-content>label>span,.onboard-step-content .onboard-fields-row>label>span{font-size:8px;color:#9ba6b5;letter-spacing:.5px;font-weight:600}
+.onboard-step-content>label>input,.onboard-step-content>label>select{grid-column:1/-1;width:100%;min-width:0;height:43px;box-sizing:border-box;border:1px solid #dfe5ee;border-radius:8px;background:#fff;padding:0 12px;font-size:13px;color:#324966}
+.onboard-step-content .onboard-fields-row{width:100%;min-width:0}
+.onboard-step-content .onboard-fields-row>label{min-width:0}
+.onboard-step-content .onboard-fields-row input,.onboard-step-content .onboard-fields-row select{box-sizing:border-box;min-width:0}
+@media(max-width:760px){
+ .onboard-step-content>label{margin:11px 0;font-size:11px}
+ .onboard-step-content>label>input,.onboard-step-content>label>select{height:42px;font-size:16px}
+}
+@media(max-width:420px){
+ .onboard-mini-preview{display:none}
+ .onboarding-interactive .onboard-story{padding:12px 16px 13px}
+ .onboarding-interactive .onboard-copy{margin-top:13px}
+ .onboarding-interactive .onboard-copy h1{font-size:24px;margin:8px 0 5px}
+ .onboarding-interactive .onboard-copy>p{font-size:10px;line-height:1.45}
+ .onboard-step-content>label{margin:9px 0}
+ .onboard-step-form .onboard-intro{margin-bottom:12px}
+ .onboard-step-form h2{font-size:20px}
+ .onboard-fields-row>label{margin:4px 0}
+ .onboard-encouragement{margin-top:11px;font-size:9px}
+}
