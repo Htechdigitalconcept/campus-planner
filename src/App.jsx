@@ -1,19 +1,19 @@
 import React,{useEffect,useMemo,useState,useRef} from 'react';
 import {Capacitor} from '@capacitor/core';
-import {Home,Calculator,Target,BookOpen,CalendarDays,ClipboardList,Settings as SettingsIcon,Menu,X,Plus,Trash2,Pencil,Download,Upload,ChevronDown,ArrowUpRight,GraduationCap,Clock3,MapPin,Check,AlertTriangle,Sparkles,Search,LogOut,MessageCircle} from 'lucide-react';
-import {Timetable,ExamPlanner,Settings,Motivation} from './Extras.jsx';
+import {Home,Calculator,Target,BookOpen,CalendarDays,ClipboardList,Settings as SettingsIcon,Menu,X,Plus,Trash2,Pencil,Download,Upload,ChevronDown,ArrowUpRight,GraduationCap,Clock3,MapPin,Check,AlertTriangle,Sparkles,Search,LogOut,MessageCircle,ListTodo} from 'lucide-react';
+import {Timetable,ExamPlanner,Settings,Motivation,Coursework} from './Extras.jsx';
 import Onboarding from './Onboarding.jsx';
 import AuthScreen from './AuthScreen.jsx';
 import LandingPage from './LandingPage.jsx';
 import {supabase,supabaseConfigured} from './supabase.js';
 import {clearMobileReminders,syncMobileReminders} from './reminders.js';
 const KEY='campus-planner-v1', SESSION_ACTIVITY_PREFIX='campus-session-last-active:', SESSION_IDLE_LIMIT=7*24*60*60*1000, days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const initial={gradingScale:'5.0',gradePoints:{A:5,B:4,C:3,D:2,E:1,F:0},classifications:[{name:'First Class',min:4.5},{name:'Second Class Upper',min:3.5},{name:'Second Class Lower',min:2.4},{name:'Third Class',min:1.5}],repeatPolicy:'latest',target:4.5,semesters:[],exams:[],sessions:[],availability:{days:days.slice(0,6),start:'09:00',end:'18:00',dailyLimit:4,sessionLength:60,breakLength:15},profile:{name:'',institution:'',program:'',year:''},profileSetup:false,flashcards:[],bingo:null,energyCheckin:null,achievements:{},reminders:{enabled:false,studyEnabled:true,examEnabled:true,studyLeadMinutes:10,examLeadMinutes:60}};
+const initial={gradingScale:'5.0',gradePoints:{A:5,B:4,C:3,D:2,E:1,F:0},classifications:[{name:'First Class',min:4.5},{name:'Second Class Upper',min:3.5},{name:'Second Class Lower',min:2.4},{name:'Third Class',min:1.5}],repeatPolicy:'latest',target:4.5,semesters:[],exams:[],coursework:[],sessions:[],availability:{days:days.slice(0,6),start:'09:00',end:'18:00',dailyLimit:4,sessionLength:60,breakLength:15},profile:{name:'',institution:'',program:'',year:''},profileSetup:false,flashcards:[],bingo:null,energyCheckin:null,achievements:{},reminders:{enabled:false,studyEnabled:true,examEnabled:true,courseworkEnabled:true,studyLeadMinutes:10,examLeadMinutes:60,courseworkLeadHours:24}};
 const uid=()=>Math.random().toString(36).slice(2,10), blankCourse=()=>({id:uid(),code:'',title:'',credits:3,grade:'',difficulty:3}), blankSem=(n)=>({id:uid(),name:`Semester ${n}`,session:'2025/2026',courses:[blankCourse()]});
 const fmt=(x,d=2)=>Number.isFinite(Number(x))?Number(x).toFixed(d):'0.00';
 const dateAt=(x)=>new Date(x+'T12:00:00');
 const download=(name,text,type)=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
-const nav=[['Dashboard',Home],['CGPA Calculator',Calculator],['Grade Predictor',Target],['Academic Records',BookOpen],['Study Timetable',CalendarDays],['Exam Planner',ClipboardList],['Motivation',Sparkles],['Settings',SettingsIcon]];
+const nav=[['Dashboard',Home],['CGPA Calculator',Calculator],['Grade Predictor',Target],['Academic Records',BookOpen],['Study Timetable',CalendarDays],['Exam Planner',ClipboardList],['Coursework',ListTodo],['Motivation',Sparkles],['Settings',SettingsIcon]];
 export default function App(){
  const [user,setUser]=useState(null),[authReady,setAuthReady]=useState(false),[cloudReady,setCloudReady]=useState(false),[cloudError,setCloudError]=useState(''),[showAuth,setShowAuth]=useState(false),[authMode,setAuthMode]=useState('signup');
  const [data,setData]=useState(initial),[page,setPage]=useState('Dashboard'),[menu,setMenu]=useState(false),[toast,setToast]=useState(''),[search,setSearch]=useState(''),[installPrompt,setInstallPrompt]=useState(null);const fileRef=useRef();
@@ -37,7 +37,7 @@ export default function App(){
    if(error){setCloudError(error.message);setCloudReady(false);setAuthReady(true);return}
    let saved=row?.data;
    if(!saved){try{saved=JSON.parse(localStorage.getItem(`${KEY}:${nextUser.id}`)||'null')}catch{saved=null}}
-   setData(saved?{...initial,...saved,availability:{...initial.availability,...saved.availability}}:initial);
+   setData(saved?{...initial,...saved,availability:{...initial.availability,...saved.availability},reminders:{...initial.reminders,...saved.reminders}}:initial);
    setCloudReady(true);setAuthReady(true);
   };
   supabase.auth.getSession().then(({data:sessionData})=>hydrate(sessionData.session));
@@ -66,7 +66,7 @@ export default function App(){
   return()=>{window.clearInterval(timer);window.removeEventListener('pointerdown',markActive);window.removeEventListener('keydown',markActive);window.removeEventListener('touchstart',markActive);window.removeEventListener('scroll',markActive);document.removeEventListener('visibilitychange',onVisible)};
  },[user]);
  useEffect(()=>{if(!user||!cloudReady||cloudError)return;localStorage.setItem(`${KEY}:${user.id}`,JSON.stringify(data));const timer=setTimeout(async()=>{const {error}=await supabase.from('student_workspaces').upsert({user_id:user.id,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)setCloudError(error.message)},700);return()=>clearTimeout(timer)},[data,user,cloudReady,cloudError]);
- useEffect(()=>{if(!user||!cloudReady)return;const timer=setTimeout(()=>syncMobileReminders(data).catch(error=>console.warn('Could not sync device reminders',error)),850);return()=>clearTimeout(timer)},[user,cloudReady,data.sessions,data.exams,data.reminders]);
+ useEffect(()=>{if(!user||!cloudReady)return;const timer=setTimeout(()=>syncMobileReminders(data).catch(error=>console.warn('Could not sync device reminders',error)),850);return()=>clearTimeout(timer)},[user,cloudReady,data.sessions,data.exams,data.coursework,data.reminders]);
  useEffect(()=>{const capture=e=>{e.preventDefault();setInstallPrompt(e)};window.addEventListener('beforeinstallprompt',capture);if(import.meta.env.PROD&&!Capacitor.isNativePlatform()&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});return()=>window.removeEventListener('beforeinstallprompt',capture)},[]);useEffect(()=>{if(toast){let t=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(t)}},[toast]);
  const update=(patch)=>setData(d=>({...d,...(typeof patch==='function'?patch(d):patch)})),notify=setToast;
  const all=data.semesters.flatMap(s=>s.courses.map(c=>({...c,sem:s.name,session:s.session}))).sort((a,b)=>String(a.session).localeCompare(String(b.session))||((Number((a.sem||'').match(/\d+/)?.[0])||0)-(Number((b.sem||'').match(/\d+/)?.[0])||0))),points=data.gradePoints;
@@ -80,8 +80,8 @@ export default function App(){
  const exportJSON=()=>{download('campus-backup.json',JSON.stringify(data,null,2),'application/json');notify('Backup exported')};
  const exportCSV=()=>{let rows=[['Session','Semester','Course code','Course title','Credits','Grade','Quality points'],...all.map(c=>[c.session,c.sem,c.code,c.title,c.credits,c.grade,c.grade?c.credits*points[c.grade]:''])];download('academic-records.csv',rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');notify('CSV downloaded')};
  const summary=()=>{download('academic-summary.txt',`CAMPUS ACADEMIC SUMMARY\nGenerated ${new Date().toLocaleDateString()}\n\nCurrent CGPA: ${fmt(cgpa)} / ${Math.max(...Object.values(points))}\nClassification: ${classify(cgpa)}\nCredits completed: ${credits}\nQuality points: ${fmt(qp)}\nTarget CGPA: ${fmt(data.target)}\n\nSEMESTERS\n${data.semesters.map(s=>`${s.session} — ${s.name}: GPA ${fmt(stats(s).gpa)}, ${stats(s).credits} credits`).join('\n')||'No academic records yet.'}\n\nRecords are synced securely to your Campus account.`, 'text/plain');notify('Academic summary downloaded')};
- const importBackup=f=>{if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.semesters))throw 0;update({...initial,...d,availability:{...initial.availability,...d.availability}});notify('Backup imported')}catch{notify('Invalid Campus backup file')}};r.readAsText(f)};
- const clear=()=>{if(confirm('Clear all saved academic records, exams and timetable data from your account? This will remove them across devices and cannot be undone.')){setData(initial);localStorage.removeItem(`${KEY}:${user.id}`);notify('Account data cleared')}};
+ const importBackup=f=>{if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.semesters))throw 0;update({...initial,...d,availability:{...initial.availability,...d.availability},reminders:{...initial.reminders,...d.reminders}});notify('Backup imported')}catch{notify('Invalid Campus backup file')}};r.readAsText(f)};
+ const clear=()=>{if(confirm('Clear all saved academic records, exams, coursework and timetable data from your account? This removes them across devices and cannot be undone.')){setData(initial);localStorage.removeItem(`${KEY}:${user.id}`);notify('Account data cleared')}};
  const finishSetup=(profile,scale)=>update({profile,profileSetup:true,gradingScale:scale,gradePoints:scale==='4.0'?{A:4,B:3,C:2,D:1,F:0}:{A:5,B:4,C:3,D:2,E:1,F:0}});
  const installApp=async()=>{if(installPrompt){await installPrompt.prompt();let result=await installPrompt.userChoice;setInstallPrompt(null);notify(result?.outcome==='accepted'?'Campus is being installed':'Install cancelled')}else if(/iPhone|iPad|iPod/.test(navigator.userAgent)){notify('In Safari, tap Share then “Add to Home Screen”')}else notify('Open your browser menu and choose “Install app” or “Add to Home screen”')};
  if(!authReady&&supabaseConfigured)return <div className="auth-loading">Loading your secure workspace…</div>;
@@ -100,6 +100,7 @@ export default function App(){
  {page==='Academic Records'&&<Records data={data} stats={stats} saveS={saveS} gradePoints={data.gradePoints} search={search} setSearch={setSearch} exportCSV={exportCSV} summary={summary} addSemester={addSemester}/>}
  {page==='Study Timetable'&&<Timetable data={data} update={update} notify={notify}/>}
  {page==='Exam Planner'&&<ExamPlanner data={data} update={update} notify={notify}/>}
+ {page==='Coursework'&&<Coursework data={data} update={update} notify={notify}/>}
  {page==='Motivation'&&<Motivation data={data} update={update} notify={notify} setPage={setPage}/>}
  {page==='Settings'&&<Settings data={data} update={update} exportJSON={exportJSON} importRef={fileRef} importBackup={importBackup} clear={clear} notify={notify} installApp={installApp}/>}
  </div></main><input ref={fileRef} hidden type="file" accept="application/json,.json" onChange={e=>{importBackup(e.target.files[0]);e.target.value=''}}/>{toast&&<div className="toast"><Check size={16}/>{toast}</div>}</div>

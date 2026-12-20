@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bell, BellOff, CalendarDays, Check, Clock3, Smartphone } from 'lucide-react';
 import { getMobileReminderPermission, isNativeReminderPlatform, requestMobileReminderPermission } from './reminders.js';
 
-const defaultPrefs = { enabled: false, studyEnabled: true, examEnabled: true, studyLeadMinutes: 0, examLeadMinutes: 60 };
+const defaultPrefs = { enabled: false, studyEnabled: true, examEnabled: true, courseworkEnabled: true, studyLeadMinutes: 10, examLeadMinutes: 60, courseworkLeadHours: 24 };
 
 export default function ReminderSettings({ data, update, notify }) {
   const prefs = { ...defaultPrefs, ...(data.reminders || {}) };
@@ -48,9 +48,11 @@ export default function ReminderSettings({ data, update, notify }) {
       {prefs.enabled && <div className="reminder-options">
         <label className="reminder-check"><input type="checkbox" checked={prefs.studyEnabled} onChange={(e)=>savePrefs({studyEnabled:e.target.checked})}/><span><Clock3 size={15}/><b>Study sessions</b></span></label>
         <label className="reminder-check"><input type="checkbox" checked={prefs.examEnabled} onChange={(e)=>savePrefs({examEnabled:e.target.checked})}/><span><CalendarDays size={15}/><b>Exams</b></span></label>
+        <label className="reminder-check"><input type="checkbox" checked={prefs.courseworkEnabled} onChange={(e)=>savePrefs({courseworkEnabled:e.target.checked})}/><span><Check size={15}/><b>Coursework deadlines</b></span></label>
         {prefs.studyEnabled&&<label className="reminder-select">Remind me before study sessions<select value={prefs.studyLeadMinutes} onChange={(e)=>savePrefs({studyLeadMinutes:Number(e.target.value)})}>{[[0,'At start time'],[5,'5 minutes'],[10,'10 minutes'],[15,'15 minutes'],[30,'30 minutes']].map(([v,t])=><option value={v} key={v}>{t}</option>)}</select></label>}
         {prefs.examEnabled&&<label className="reminder-select">Remind me before exams<select value={prefs.examLeadMinutes} onChange={(e)=>savePrefs({examLeadMinutes:Number(e.target.value)})}>{[[0,'At exam time'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[1440,'1 day']].map(([v,t])=><option value={v} key={v}>{t}</option>)}</select></label>}
-        <div className="reminder-caption"><Check size={13}/> Study reminders repeat weekly. Exam alerts are scheduled once using the exam date and time.</div>
+        {prefs.courseworkEnabled&&<label className="reminder-select">Remind me before coursework is due<select value={prefs.courseworkLeadHours} onChange={(e)=>savePrefs({courseworkLeadHours:Number(e.target.value)})}>{[[0,'At due time'],[1,'1 hour'],[3,'3 hours'],[6,'6 hours'],[12,'12 hours'],[24,'1 day'],[48,'2 days']].map(([v,t])=><option value={v} key={v}>{t}</option>)}</select></label>}
+        <div className="reminder-caption"><Check size={13}/> Study reminders repeat weekly. Exam and coursework reminders are scheduled once for each deadline.</div>
       </div>}
     </>}
   </section>;
