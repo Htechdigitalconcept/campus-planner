@@ -89,5 +89,21 @@ export async function syncMobileReminders(data) {
     }
   }
 
+  if (prefs.courseworkEnabled !== false) {
+    for (const item of data.coursework || []) {
+      if (item.completed || !item.dueDate) continue;
+      const dueAt = new Date(`${item.dueDate}T${item.dueTime || '23:59'}:00`);
+      const remindAt = new Date(dueAt.getTime() - (Number(prefs.courseworkLeadHours) || 0) * 60 * 60_000);
+      if (Number.isNaN(remindAt.getTime()) || remindAt.getTime() <= Date.now()) continue;
+      notifications.push({
+        id: reminderId(`coursework:${item.id}`),
+        title: 'Coursework deadline approaching 📌',
+        body: `${item.title || 'Coursework'}${item.course ? ` · ${item.course}` : ''} is due ${dueAt.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}.`,
+        extra: { campusPlannerReminder: true, kind: 'coursework', itemId: item.id },
+        schedule: { at: remindAt, allowWhileIdle: true },
+      });
+    }
+  }
+
   if (notifications.length) await LocalNotifications.schedule({ notifications });
 }

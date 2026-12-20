@@ -625,3 +625,68 @@
  .floating-note{transform:scale(.75)}
  .floating-badge{font-size:7px}
 }
+
+/* Coursework and deadline tracker */
+.coursework-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 15px}
+.coursework-stat{min-height:85px;padding:14px 16px;display:grid;grid-template-columns:32px 1fr;grid-template-rows:auto 1fr;align-items:center;column-gap:9px}
+.coursework-stat>span{grid-row:1/3;width:32px;height:32px;border-radius:9px;background:#edf2ff;color:#5572dd;display:grid;place-items:center}
+.coursework-stat:nth-child(2)>span{background:#fff2ed;color:#ce765e}.coursework-stat:nth-child(3)>span{background:#eaf7ef;color:#4d9a72}.coursework-stat:nth-child(4)>span{background:#f2edff;color:#846dd1}
+.coursework-stat>small{font-size:8px;letter-spacing:.7px;color:#8e9aac;font-weight:700}.coursework-stat>b{font:700 20px 'Plus Jakarta Sans';color:#354a65}
+.coursework-board{overflow:hidden}
+.coursework-toolbar{padding:13px 16px;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.coursework-filters{display:flex;gap:5px;flex-wrap:wrap}
+.coursework-filters button{height:32px;border:0;background:transparent;border-radius:7px;color:#718198;padding:0 9px;display:flex;align-items:center;gap:6px;font-size:9px;font-weight:600}
+.coursework-filters button.active{background:#edf2ff;color:#4264dc}
+.coursework-filters button i{font-style:normal;background:#f0f2f6;border-radius:10px;padding:2px 5px;font-size:8px;color:#8290a3}
+.coursework-filters button.active i{background:#dce5ff;color:#4264dc}
+.coursework-search{height:34px;width:min(230px,40%);border:1px solid #e5e9ef;border-radius:7px;background:white;display:flex;align-items:center;gap:7px;padding:0 9px;color:#98a4b4}
+.coursework-search input{border:0;outline:0;min-width:0;width:100%;font-size:10px;color:#40546e}
+.coursework-list{padding:0 16px}
+.coursework-item{display:flex;align-items:flex-start;gap:12px;padding:15px 3px;border-bottom:1px solid #f0f2f5}
+.coursework-item:last-child{border-bottom:0}
+.coursework-check{width:20px;height:20px;margin-top:2px;border:1.5px solid #d5ddea;border-radius:6px;background:#fff;color:white;display:grid;place-items:center;flex:none}
+.coursework-check:hover{border-color:#6d88e5}
+.coursework-item.done .coursework-check{background:#53a77a;border-color:#53a77a}
+.coursework-item-main{flex:1;min-width:0}
+.coursework-item-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.coursework-item-title h3{margin:0;color:#394e69;font:700 12px 'Plus Jakarta Sans'}
+.coursework-item.done h3{text-decoration:line-through;color:#9aa5b3}
+.coursework-priority{font-size:8px;font-weight:700;border-radius:9px;padding:4px 7px;background:#f1f3f7;color:#78869a}
+.coursework-priority.high{background:#fff0ed;color:#bd6252}.coursework-priority.medium{background:#fff6e9;color:#a77a36}.coursework-priority.low{background:#edf7f1;color:#538b6b}
+.coursework-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;color:#8996a8;font-size:9px}
+.coursework-meta>i{font-style:normal;color:#c0c8d2}
+.coursework-due{display:inline-flex;align-items:center;gap:4px;color:#687c98}
+.coursework-item.overdue .coursework-due{color:#bf594b;font-weight:700}
+.coursework-item.done .coursework-meta{color:#a0aab7}
+.coursework-note{margin:7px 0 0;color:#8592a4;font-size:9px;line-height:1.5;white-space:pre-line}
+.coursework-item-actions{display:flex;gap:3px}
+.coursework-item-actions button{width:31px;height:31px;border:0;border-radius:6px;background:transparent;color:#8290a2;display:grid;place-items:center}
+.coursework-item-actions button:hover{background:#f2f5fb;color:#4264dc}
+.coursework-item-actions button:last-child:hover{background:#fff1ef;color:#be6658}
+.coursework-empty{padding:43px 16px;text-align:center;display:grid;justify-items:center}
+.coursework-empty>span{width:45px;height:45px;border-radius:13px;background:#f0f3fb;color:#7d91d0;display:grid;place-items:center;margin-bottom:11px}
+.coursework-empty>b{font:700 13px 'Plus Jakarta Sans';color:#40546e}.coursework-empty p{font-size:10px;line-height:1.6;color:#8b98a9;max-width:330px;margin:6px 0 13px}
+.coursework-form{padding:20px;margin:0 0 14px}
+.coursework-form-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.coursework-form-head small{font-size:8px;font-weight:700;letter-spacing:1px;color:#8593a7}.coursework-form-head h2{font:700 17px 'Plus Jakarta Sans';color:#314764;margin:5px 0 0}
+.coursework-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.coursework-fields label{display:grid;gap:6px;color:#586b83;font-size:9px;font-weight:600;min-width:0}
+.coursework-fields input,.coursework-fields select,.coursework-fields textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #e1e6ee;border-radius:7px;background:white;color:#40546e;padding:0 10px;height:38px;font:11px 'DM Sans',sans-serif}
+.coursework-fields textarea{height:auto;min-height:68px;padding:9px 10px;resize:vertical}
+.coursework-fields input:focus,.coursework-fields select:focus,.coursework-fields textarea:focus{outline:3px solid #e9efff;border-color:#91a6ea}
+.coursework-fields .coursework-notes{grid-column:1/-1}.coursework-notes span{font-weight:400;color:#99a4b2}
+.coursework-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.coursework-form-actions .btn{min-height:37px}
+@media(max-width:760px){
+ .coursework-stats{gap:7px}.coursework-stat{min-height:72px;padding:10px;grid-template-columns:27px 1fr;column-gap:7px}.coursework-stat>span{width:27px;height:27px}.coursework-stat>small{font-size:7px}.coursework-stat>b{font-size:17px}
+ .coursework-toolbar{padding:10px;align-items:stretch;flex-direction:column}.coursework-search{width:100%;height:39px}.coursework-search input{font-size:14px}.coursework-filters{justify-content:space-between}.coursework-filters button{height:34px;padding:0 7px;font-size:9px}
+ .coursework-list{padding:0 11px}.coursework-item{gap:9px;padding:13px 0}.coursework-item-title h3{font-size:12px}.coursework-meta{font-size:9px;gap:5px}
+ .coursework-fields{grid-template-columns:1fr 1fr;gap:10px}.coursework-fields label{font-size:10px}.coursework-fields input,.coursework-fields select{height:42px;font-size:16px}.coursework-fields .coursework-notes{grid-column:1/-1}.coursework-fields textarea{font-size:16px}
+ .coursework-form{padding:14px}.coursework-form-head h2{font-size:16px}
+}
+@media(max-width:420px){
+ .coursework-stats{grid-template-columns:1fr 1fr}.coursework-stat{min-height:64px}
+ .coursework-filters button{padding:0 5px;font-size:8px;gap:4px}.coursework-filters button i{font-size:7px;padding:2px 4px}
+ .coursework-item{gap:7px}.coursework-item-actions{flex-direction:column;gap:0}.coursework-item-actions button{width:27px;height:27px}.coursework-item-title{gap:5px}.coursework-priority{font-size:7px;padding:3px 6px}
+ .coursework-meta{font-size:8px}.coursework-form-actions .btn{flex:1}
+}

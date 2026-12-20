@@ -27,7 +27,8 @@ Deploy as a Vite project on Vercel; `vercel.json` configures `npm ci`, `npm run 
 - Semester performance and cumulative CGPA trend charts.
 - Weekly/daily study timetable with availability settings, course difficulty, class blocks, schedule generation, manual edits, and print layout.
 - Exam countdowns, topic completion, priority-based revision plans for individual or all exams.
-- Optional on-device notifications for weekly study sessions and exam reminders in the native Android/iOS app. Reminder schedules are local to each device and require notification permission.
+- Coursework tracker for assignments, quizzes, labs and projects, with due dates, priorities, completion status, search and optional reminders.
+- Optional on-device notifications for weekly study sessions, exams and coursework deadlines in the native Android/iOS app. Reminder schedules are local to each device and require notification permission.
 - Motivation lounge: weekly study bingo, self-authored flashcard quiz, weighted course picker, energy-aware task suggestions, and persistent personal milestones.
 - CSV export, downloadable academic summary, JSON backup import/export, and confirmed local-data clearing.
 
