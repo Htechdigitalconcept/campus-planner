@@ -1,12 +1,13 @@
 import React,{useEffect,useMemo,useState,useRef} from 'react';
 import {Capacitor} from '@capacitor/core';
-import {Home,Calculator,Target,BookOpen,CalendarDays,ClipboardList,Settings as SettingsIcon,Menu,X,Plus,Trash2,Pencil,Download,Upload,ChevronDown,ArrowUpRight,GraduationCap,Clock3,MapPin,Check,AlertTriangle,Sparkles,Search,LogOut,MessageCircle,ListTodo} from 'lucide-react';
+import {Home,Calculator,Target,BookOpen,CalendarDays,ClipboardList,Settings as SettingsIcon,Menu,X,Plus,Trash2,Pencil,Download,Upload,ChevronDown,ArrowUpRight,GraduationCap,Clock3,MapPin,Check,AlertTriangle,Sparkles,Search,LogOut,MessageCircle,ListTodo,Sun,Moon} from 'lucide-react';
 import {Timetable,ExamPlanner,Settings,Motivation,Coursework} from './Extras.jsx';
 import Onboarding from './Onboarding.jsx';
 import AuthScreen from './AuthScreen.jsx';
 import LandingPage from './LandingPage.jsx';
 import {supabase,supabaseConfigured} from './supabase.js';
 import {clearMobileReminders,syncMobileReminders} from './reminders.js';
+import {readTheme,saveTheme,toggleTheme} from './theme.js';
 const KEY='campus-planner-v1', SESSION_ACTIVITY_PREFIX='campus-session-last-active:', SESSION_IDLE_LIMIT=7*24*60*60*1000, days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const initial={gradingScale:'5.0',gradePoints:{A:5,B:4,C:3,D:2,E:1,F:0},classifications:[{name:'First Class',min:4.5},{name:'Second Class Upper',min:3.5},{name:'Second Class Lower',min:2.4},{name:'Third Class',min:1.5}],repeatPolicy:'latest',target:4.5,semesters:[],exams:[],coursework:[],sessions:[],availability:{days:days.slice(0,6),start:'09:00',end:'18:00',dailyLimit:4,sessionLength:60,breakLength:15},profile:{name:'',institution:'',program:'',year:''},profileSetup:false,flashcards:[],bingo:null,energyCheckin:null,achievements:{},reminders:{enabled:false,studyEnabled:true,examEnabled:true,courseworkEnabled:true,studyLeadMinutes:10,examLeadMinutes:60,courseworkLeadHours:24}};
 const uid=()=>Math.random().toString(36).slice(2,10), blankCourse=()=>({id:uid(),code:'',title:'',credits:3,grade:'',difficulty:3}), blankSem=(n)=>({id:uid(),name:`Semester ${n}`,session:'2025/2026',courses:[blankCourse()]});
@@ -17,6 +18,9 @@ const nav=[['Dashboard',Home],['CGPA Calculator',Calculator],['Grade Predictor',
 export default function App(){
  const [user,setUser]=useState(null),[authReady,setAuthReady]=useState(false),[cloudReady,setCloudReady]=useState(false),[cloudError,setCloudError]=useState(''),[showAuth,setShowAuth]=useState(false),[authMode,setAuthMode]=useState('signup');
  const [data,setData]=useState(initial),[page,setPage]=useState('Dashboard'),[menu,setMenu]=useState(false),[toast,setToast]=useState(''),[search,setSearch]=useState(''),[installPrompt,setInstallPrompt]=useState(null);const fileRef=useRef();
+ const [theme,setTheme]=useState(()=>document.documentElement.dataset.theme||readTheme());
+ const switchTheme=()=>setTheme(toggleTheme(theme));
+ const chooseTheme=t=>{saveTheme(t);setTheme(t)};
  useEffect(()=>{
   if(!supabaseConfigured){setAuthReady(true);return}
   let alive=true;
@@ -93,7 +97,7 @@ export default function App(){
  if(!data.profileSetup)return <Onboarding initial={data.profile||initial.profile} scale={data.gradingScale} onComplete={finishSetup} onSkip={()=>finishSetup(data.profile||initial.profile,data.gradingScale)}/>;
  const title=page;
  return <div className="shell"><aside className={`sidebar ${menu?'show':''}`}><div className="brand"><div className="brandmark"><GraduationCap size={20}/></div>campus<span>.</span><button className="closemenu" onClick={()=>setMenu(false)}><X size={19}/></button></div><div className="navlabel">YOUR WORKSPACE</div><nav>{nav.map(([n,I])=><button key={n} className={`navlink ${page===n?'active':''}`} onClick={()=>{setPage(n);setMenu(false)}}><I size={18}/>{n}{n==='Exam Planner'&&nextExam&&<i/>}</button>)}</nav><div className="sidebottom"><div className="privacy-mini"><span>✦</span><b>Your dashboard is private</b><p>Synced securely to your account.</p><button onClick={()=>setPage('Settings')}>Privacy settings ↗</button></div><div className="user-mini"><div className="avatar">{data.profile?.name?.[0]?.toUpperCase()||'S'}</div><div><b>{data.profile?.name||'Student workspace'}</b><small>{data.profile?.institution||'Personal account'}</small></div></div></div></aside>{menu&&<div className="scrim" onClick={()=>setMenu(false)}/>}
- <main><header className="topbar"><button className="hamb" onClick={()=>setMenu(true)}><Menu size={19}/></button><div className="crumb">Workspace <span>/</span> <b>{title}</b></div><div className="topright">{!Capacitor.isNativePlatform()&&<button className="install-button" onClick={installApp}><Download size={13}/> Install app</button>}<span className="today">● &nbsp;{new Date().toLocaleDateString('en-NG',{weekday:'short',day:'numeric',month:'short'})}</span><div className="avatar">{data.profile?.name?.[0]?.toUpperCase()||'S'}</div><button className="account-button" title={user.email||'Sign out'} aria-label="Sign out" onClick={()=>supabase.auth.signOut()}><LogOut size={15}/><span>Sign out</span></button></div></header>{cloudError&&<div className="cloud-warning" role="alert">Cloud sync paused: {cloudError}. Your changes remain on this device for now. <button onClick={()=>setCloudError('')}>Retry sync</button></div>}<div className="content" key={page}>
+ <main><header className="topbar"><button className="hamb" onClick={()=>setMenu(true)}><Menu size={19}/></button><div className="crumb">Workspace <span>/</span> <b>{title}</b></div><div className="topright"><button className="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" onClick={switchTheme}>{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</button>{!Capacitor.isNativePlatform()&&<button className="install-button" onClick={installApp}><Download size={13}/> Install app</button>}<span className="today">● &nbsp;{new Date().toLocaleDateString('en-NG',{weekday:'short',day:'numeric',month:'short'})}</span><div className="avatar">{data.profile?.name?.[0]?.toUpperCase()||'S'}</div><button className="account-button" title={user.email||'Sign out'} aria-label="Sign out" onClick={()=>supabase.auth.signOut()}><LogOut size={15}/><span>Sign out</span></button></div></header>{cloudError&&<div className="cloud-warning" role="alert">Cloud sync paused: {cloudError}. Your changes remain on this device for now. <button onClick={()=>setCloudError('')}>Retry sync</button></div>}<div className="content" key={page}>
  {page==='Dashboard'&&<Dashboard data={data} cgpa={cgpa} credits={credits} latest={data.semesters.at(-1)} stats={stats} classify={classify} nextExam={nextExam} setPage={setPage} addSemester={addSemester}/>}
  {page==='CGPA Calculator'&&<CalculatorPage data={data} stats={stats} saveS={saveS} notify={notify}/>}
  {page==='Grade Predictor'&&<Predictor data={data} update={update} cgpa={cgpa} credits={credits} classify={classify}/>}
@@ -102,7 +106,7 @@ export default function App(){
  {page==='Exam Planner'&&<ExamPlanner data={data} update={update} notify={notify}/>}
  {page==='Coursework'&&<Coursework data={data} update={update} notify={notify}/>}
  {page==='Motivation'&&<Motivation data={data} update={update} notify={notify} setPage={setPage}/>}
- {page==='Settings'&&<Settings data={data} update={update} exportJSON={exportJSON} importRef={fileRef} importBackup={importBackup} clear={clear} notify={notify} installApp={installApp}/>}
+ {page==='Settings'&&<Settings data={data} update={update} exportJSON={exportJSON} importRef={fileRef} importBackup={importBackup} clear={clear} notify={notify} installApp={installApp} theme={theme} setTheme={chooseTheme}/>}
  </div></main><input ref={fileRef} hidden type="file" accept="application/json,.json" onChange={e=>{importBackup(e.target.files[0]);e.target.value=''}}/>{toast&&<div className="toast"><Check size={16}/>{toast}</div>}</div>
 }
 function Heading({eyebrow,title,description,action}){return <div className="heading"><div><small>{eyebrow}</small><h1>{title}</h1><p>{description}</p></div>{action}</div>}
