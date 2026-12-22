@@ -1,4 +1,4 @@
-const CACHE='campus-shell-v1';
+const CACHE='campus-shell-v2';
 const SHELL=['/','/manifest.webmanifest','/favicon.svg','/favicon.ico','/favicon-32.png','/icons/campus-192.png','/icons/campus-512.png','/icons/campus-maskable-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});

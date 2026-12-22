@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Campus — CGPA & Study Planner",
-  "short_name": "Campus",
-  "description": "Your private CGPA, study timetable and exam planner.",
+  "name": "Campus CGPA Planner",
+  "short_name": "Campus CGPA",
+  "description": "Free CGPA calculator, study timetable and exam planner for students.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
