@@ -35,6 +35,18 @@
       {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Campus — CGPA & Study Planner","url":"https://campuscgp.vercel.app/","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android, iOS","description":"A private academic planner for tracking CGPA, organising study time and preparing for exams.","author":{"@type":"Organization","name":"Htech Digital Concept","url":"https://htechdc.vercel.app/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"NGN"}}
     </script>
     <title>Campus — CGPA &amp; Study Planner for Students</title>
+    <script>
+      (function(){
+        var t=null;
+        try{t=localStorage.getItem('campus-theme')}catch(e){}
+        if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+        var d=document.documentElement;
+        d.dataset.theme=t;
+        d.style.colorScheme=t;
+        var m=document.querySelector('meta[name="theme-color"]');
+        if(m)m.content=t==='dark'?'#0e1624':'#102545';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
