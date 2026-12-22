@@ -119,7 +119,7 @@
 .landing-links a{color:#748198;font-size:16px;text-decoration:none;transition:color .18s}
 .landing-links a:hover,.landing-login:hover{color:#4164e8}
 .landing-nav-actions{display:flex;align-items:center;gap:17px}
-.landing-login{border:0;background:none;color:#465774;font-size:16px;font-weight:600;padding:10px}
+.landing-login{border:0;background:none;color:#465774;font-size:16px;font-weight:600;padding:10px;white-space:nowrap}
 .landing-cta{height:48px;padding:0 19px;border:0;border-radius:9px;background:#3f61e6;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;box-shadow:0 7px 17px #3f61e62b;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
 .landing-cta:hover{background:#2e50d3;transform:translateY(-2px);box-shadow:0 10px 22px #3f61e63b}
 .landing-cta.small{height:39px;padding:0 14px;font-size:13px;border-radius:8px}
