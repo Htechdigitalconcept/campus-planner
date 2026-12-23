@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import ReminderSettings from './ReminderSettings.jsx';
-import {CalendarDays,ClipboardList,Settings as SettingsIcon,Plus,Trash2,Pencil,Download,Upload,Check,AlertTriangle,Sparkles,Clock3,MapPin,X,ChevronLeft,ChevronRight,ListTodo,Search,CalendarClock,CheckCircle2,Bell} from 'lucide-react';
+import {CalendarDays,ClipboardList,Settings as SettingsIcon,Plus,Trash2,Pencil,Download,Upload,Check,AlertTriangle,Sparkles,Clock3,MapPin,X,ChevronDown,ChevronLeft,ChevronRight,ListTodo,Search,CalendarClock,CheckCircle2,Bell} from 'lucide-react';
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],uid=()=>Math.random().toString(36).slice(2,10),dt=x=>new Date(x+'T12:00:00');
 const mins=x=>{let [h,m]=String(x||'0:0').split(':').map(Number);return h*60+m},time=n=>`${String(Math.floor(n/60)%24).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`,showtime=x=>{let [h,m]=x.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
 function Heading({eyebrow,title,description,action}){return <div className="heading"><div><small>{eyebrow}</small><h1>{title}</h1><p>{description}</p></div>{action}</div>}
